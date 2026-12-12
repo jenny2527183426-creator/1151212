@@ -1,0 +1,1098 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="姿璇的個人作品集，分享網頁作品、資料管理、商業實務、學習歷程與生活紀錄。">
+  <title>姿璇｜Personal Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #f5f1e9;
+      --paper: #fffdf8;
+      --brown: #65442f;
+      --dark: #35281f;
+      --muted: #62564c;
+      --line: #d9cbbb;
+      --sage: #71816b;
+      --shadow: 0 14px 36px rgba(61, 43, 29, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--dark);
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Noto Sans TC", "PingFang TC",
+        "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button { font: inherit; }
+
+    .container {
+      width: min(91%, 1160px);
+      margin: auto;
+    }
+
+    /* 導覽列 */
+    header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      background: rgba(245, 241, 233, .95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: .1em;
+      white-space: nowrap;
+    }
+
+    .brand span { color: var(--brown); }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--brown);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--brown);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+    }
+
+    main { padding-top: 76px; }
+
+    section { padding: 80px 0; }
+
+    .eyebrow {
+      color: var(--brown);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: .14em;
+    }
+
+    h2 {
+      margin: 8px 0;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.4;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 17px;
+      margin-top: 5px;
+    }
+
+    .section-head { margin-bottom: 30px; }
+
+    /* 首頁名片 */
+    .hero { padding: 60px 0 35px; }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 45px;
+      padding: clamp(28px, 5vw, 60px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(115deg, #fffdf8, #eee5d8);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Noto Serif TC", serif;
+      font-size: clamp(54px, 7vw, 84px);
+      line-height: 1.2;
+      margin: 20px 0 10px;
+    }
+
+    .hero h1 span { color: var(--brown); }
+
+    .hero-subtitle {
+      color: var(--brown);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 570px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: var(--brown);
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: var(--dark);
+      transform: translateY(-3px);
+    }
+
+    .button.secondary {
+      color: var(--brown);
+      background: transparent;
+      border: 1px solid var(--brown);
+    }
+
+    /* 抽象插畫 */
+    .abstract-art {
+      position: relative;
+      width: min(100%, 340px);
+      aspect-ratio: 4 / 5;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 48% 48% 20px 20px;
+      background: linear-gradient(150deg, #f0e8dc, #d9c8b5 58%, #a88d76);
+      box-shadow: var(--shadow);
+    }
+
+    .sun {
+      position: absolute;
+      width: 43%;
+      aspect-ratio: 1;
+      top: 15%;
+      left: 29%;
+      border-radius: 50%;
+      background: #f8f1e5;
+      box-shadow: 0 0 0 18px rgba(255,255,255,.15);
+    }
+
+    .orbit {
+      position: absolute;
+      width: 112%;
+      height: 42%;
+      top: 30%;
+      left: -6%;
+      border: 1px solid rgba(121,91,70,.42);
+      border-radius: 50%;
+      transform: rotate(-28deg);
+    }
+
+    .arch {
+      position: absolute;
+      width: 54%;
+      height: 48%;
+      left: 23%;
+      bottom: -5%;
+      border-radius: 48% 48% 0 0;
+      background: linear-gradient(145deg, #f7f1e7, #b49a82);
+    }
+
+    .art-caption {
+      position: absolute;
+      bottom: 8%;
+      width: 100%;
+      text-align: center;
+      color: #65442f;
+      font: 11px Georgia, serif;
+      letter-spacing: .2em;
+    }
+
+    /* 首頁快速導覽 */
+    .shortcuts { padding: 45px 0 75px; }
+
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .shortcut-card {
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 7px 20px rgba(61,43,29,.05);
+      transition: .2s;
+    }
+
+    .shortcut-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: #98775b;
+    }
+
+    .shortcut-card.featured { background: #e9e1d5; }
+
+    .shortcut-icon {
+      font-size: 26px;
+      color: var(--brown);
+    }
+
+    .shortcut-number {
+      margin-top: 10px;
+      color: var(--brown);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: .12em;
+    }
+
+    .shortcut-card strong {
+      font-size: 23px;
+      margin-top: 4px;
+    }
+
+    .shortcut-desc {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .shortcut-arrow {
+      margin-top: auto;
+      padding-top: 14px;
+      color: var(--brown);
+      font-weight: bold;
+    }
+
+    /* 關於我 */
+    .about { background: rgba(255,253,248,.65); }
+
+    .about-box {
+      padding: 32px;
+      border-radius: 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .about-box p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    /* 工作與技能卡片 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .info-card {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 7px 20px rgba(61,43,29,.05);
+      transition: .2s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      font-size: 21px;
+      color: var(--brown);
+      margin: 8px 0;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #eee7dc;
+      color: var(--brown);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* 作品集 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .filter-btn {
+      padding: 9px 17px;
+      border: 1px solid #cdbba8;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--brown);
+      color: white;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 7px 20px rgba(61,43,29,.05);
+      transition: .2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .project-card[hidden] { display: none; }
+
+    .project-cover {
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #e8eee9, #c8d6cc);
+    }
+
+    .project-cover.sunrise { background: linear-gradient(135deg, #f3e8d9, #d6b79b); }
+    .project-cover.data { background: linear-gradient(135deg, #e9e1d8, #c6b5a3); }
+    .project-cover.business { background: linear-gradient(135deg, #ece8df, #c9cbb8); }
+
+    .mock-window {
+      width: 76%;
+      min-height: 120px;
+      padding: 15px;
+      border-radius: 12px;
+      background: rgba(255,254,250,.88);
+      box-shadow: 0 12px 25px rgba(73,56,45,.10);
+      transform: rotate(-2deg);
+    }
+
+    .mock-dots { color: #b49a82; letter-spacing: 4px; }
+    .mock-line {
+      height: 7px;
+      margin: 12px 0;
+      border-radius: 10px;
+      background: #d9cbbb;
+    }
+
+    .mock-line.short { width: 55%; }
+
+    .project-info { padding: 24px; }
+
+    .project-info h3 {
+      font-size: 22px;
+      margin: 8px 0;
+      color: var(--brown);
+    }
+
+    .project-info p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .project-tech {
+      color: var(--brown);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .portfolio-note {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--brown);
+      background: #eee7dc;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* 聯絡 */
+    .contact-box {
+      padding: 45px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #e9e1d5, #f8f3ea);
+      text-align: center;
+    }
+
+    .contact-box p { color: var(--muted); }
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* 手機版 */
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        padding: 15px 5%;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links a { padding: 9px 0; }
+
+      .menu-toggle { display: block; }
+
+      .hero-card { grid-template-columns: 1fr; }
+
+      .abstract-art { width: min(75%, 280px); }
+
+      .shortcut-grid,
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+
+      section { padding: 65px 0; }
+
+      .hero-card { padding: 25px 20px; }
+
+      .hero h1 { font-size: 56px; }
+
+      .hero-description { font-size: 16px; }
+
+      .shortcut-grid,
+      .card-grid,
+      .project-grid { grid-template-columns: 1fr; }
+
+      .shortcut-card { min-height: 175px; }
+
+      .contact-box { padding: 30px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">J. <span>PORTFOLIO</span></a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="開啟導覽選單" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">關於我</a>
+      <a href="#projects">作品集</a>
+      <a href="#experience">工作經驗</a>
+      <a href="#skills">專業技能</a>
+      <a href="#learning">學習歷程</a>
+      <a href="#life">生活風格</a>
+      <a href="#contact">聯絡我</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 首頁名片 -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-card">
+        <div>
+          <div class="eyebrow">PERSONAL PORTFOLIO & JOURNAL</div>
+
+          <h1>Hello,<br>I'm <span>姿璇.</span></h1>
+
+          <div class="hero-subtitle">
+            Learn · Create · Explore
+          </div>
+
+          <p class="hero-description">
+            從資料整理與商業實務出發，持續探索數位工具與生活應用。
+            這裡記錄我的作品、工作經驗、學習歷程，以及日常生活中的靈感。
+          </p>
+
+          <div class="hero-actions">
+            <a class="button" href="#projects">瀏覽作品集 ↗</a>
+            <a class="button secondary" href="#about">關於我</a>
+          </div>
+        </div>
+
+        <div class="abstract-art">
+          <div class="sun"></div>
+          <div class="orbit"></div>
+          <div class="arch"></div>
+          <div class="art-caption">A SPACE TO GROW</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 快速導覽卡片 -->
+  <section class="shortcuts">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">EXPLORE THIS SPACE</div>
+        <h2>從這裡開始探索</h2>
+        <p class="section-intro">選擇你想認識的部分，快速前往不同內容。</p>
+      </div>
+
+      <div class="shortcut-grid">
+        <a class="shortcut-card featured" href="#projects">
+          <span class="shortcut-icon">✦</span>
+          <span class="shortcut-number">01 / PROJECTS</span>
+          <strong>作品集</strong>
+          <span class="shortcut-desc">看看我做過的網站與資料專案</span>
+          <span class="shortcut-arrow">探索作品　↗</span>
+        </a>
+
+        <a class="shortcut-card" href="#about">
+          <span class="shortcut-icon">◎</span>
+          <span class="shortcut-number">02 / ABOUT</span>
+          <strong>關於我</strong>
+          <span class="shortcut-desc">個人介紹與做事方式</span>
+          <span class="shortcut-arrow">認識我　↗</span>
+        </a>
+
+        <a class="shortcut-card" href="#experience">
+          <span class="shortcut-icon">▤</span>
+          <span class="shortcut-number">03 / EXPERIENCE</span>
+          <strong>工作經驗</strong>
+          <span class="shortcut-desc">會計、資料整理與實務經驗</span>
+          <span class="shortcut-arrow">查看經歷　↗</span>
+        </a>
+
+        <a class="shortcut-card" href="#skills">
+          <span class="shortcut-icon">⌘</span>
+          <span class="shortcut-number">04 / SKILLS</span>
+          <strong>專業技能</strong>
+          <span class="shortcut-desc">工具、技術與實務應用</span>
+          <span class="shortcut-arrow">查看技能　↗</span>
+        </a>
+
+        <a class="shortcut-card" href="#learning">
+          <span class="shortcut-icon">✎</span>
+          <span class="shortcut-number">05 / LEARNING</span>
+          <strong>學習歷程</strong>
+          <span class="shortcut-desc">持續學習與自我成長紀錄</span>
+          <span class="shortcut-arrow">閱讀紀錄　↗</span>
+        </a>
+
+        <a class="shortcut-card" href="#life">
+          <span class="shortcut-icon">☼</span>
+          <span class="shortcut-number">06 / LIFE</span>
+          <strong>生活風格</strong>
+          <span class="shortcut-desc">旅行、攝影、運動與烘焙</span>
+          <span class="shortcut-arrow">看看日常　↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 關於我 -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">01 / ABOUT ME</div>
+        <h2>關於我</h2>
+        <p class="section-intro">A little about me.</p>
+      </div>
+
+      <div class="about-box">
+        <p>
+          我喜歡整理資訊，也喜歡探索新的工具。
+          從過去的會計工作，到現在接觸產品資料分類、
+          程式設計與網站製作，我逐漸發現自己很享受
+          把零散的資訊整理成有邏輯、能實際使用的成果。
+        </p>
+        <p>
+          這個網站記錄我的工作經驗、學習、實作與生活探索，
+          也是一個持續累積作品的地方。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品集 -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">02 / SELECTED WORK</div>
+        <h2>作品集</h2>
+        <p class="section-intro">
+          從生活應用網站到 Excel 資料管理，記錄實際操作、問題拆解與工具應用。
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部作品</button>
+        <button class="filter-btn" data-filter="web">網頁開發</button>
+        <button class="filter-btn" data-filter="data">資料管理與商業分析</button>
+      </div>
+
+      <div class="project-grid">
+
+        <article class="project-card" data-category="web">
+          <div class="project-cover">
+            <div class="mock-window">
+              <div class="mock-dots">● ● ●</div>
+              <div class="mock-line short"></div>
+              <div class="mock-line"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow">PROJECT 01 · WEB APPLICATION</div>
+            <h3>天氣與穿搭網站</h3>
+            <p>
+              以日常使用情境為出發點，規劃天氣、體感溫度、
+              穿搭提醒、洗衣適宜度與戶外活動建議。
+            </p>
+            <div class="project-meta">
+              <span class="project-tech">HTML / CSS / JavaScript / API</span>
+              <span class="tag">網頁實作</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <div class="project-cover sunrise">
+            <div class="mock-window">
+              <div class="mock-dots">● ● ●</div>
+              <div class="mock-line short"></div>
+              <div class="mock-line"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow">PROJECT 02 · OPEN DATA</div>
+            <h3>日出日落查詢網站</h3>
+            <p>
+              練習串接中央氣象署開放資料，讀取 API 回傳內容
+              與 JSON 結構，將查詢資訊整理成網頁介面。
+            </p>
+            <div class="project-meta">
+              <span class="project-tech">HTML / CSS / JavaScript / JSON</span>
+              <span class="tag">資料串接</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <div class="project-cover business">
+            <div class="mock-window">
+              <div class="mock-dots">● ● ●</div>
+              <div class="mock-line short"></div>
+              <div class="mock-line"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow">PROJECT 03 · KNOWLEDGE WEB</div>
+            <h3>二十四節氣介紹網站</h3>
+            <p>
+              整理二十四節氣的基本資訊，以簡單的網頁架構呈現知識內容，
+              練習 HTML 頁面製作與 GitHub Pages 發佈。
+            </p>
+            <div class="project-meta">
+              <span class="project-tech">HTML / CSS / GITHUB PAGES</span>
+              <span class="tag">知識整理</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="data">
+          <div class="project-cover data">
+            <div class="mock-window">
+              <div class="mock-dots">● ● ●</div>
+              <div class="mock-line short"></div>
+              <div class="mock-line"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow">PROJECT 04 · DATA MANAGEMENT</div>
+            <h3>商品資料分類與編碼</h3>
+            <p>
+              整理電線、管件、端子與五金配件等產品規格，
+              建立分類架構、統一命名及編碼規則，
+              並處理重複與待確認資料。
+            </p>
+            <div class="project-meta">
+              <span class="project-tech">EXCEL / DATA CLEANING</span>
+              <span class="tag">資料標準化</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="data">
+          <div class="project-cover business">
+            <div class="mock-window">
+              <div class="mock-dots">● ● ●</div>
+              <div class="mock-line short"></div>
+              <div class="mock-line"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow">PROJECT 05 · BUSINESS ANALYSIS</div>
+            <h3>廠商價格比較分析</h3>
+            <p>
+              彙整多家廠商報價，比較市場最低價與中位數，
+              並評估跟進最低價後的毛利率變化，整理成分析報告。
+            </p>
+            <div class="project-meta">
+              <span class="project-tech">EXCEL / PRICE COMPARISON</span>
+              <span class="tag">商業分析</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="data">
+          <div class="project-cover data">
+            <div class="mock-window">
+              <div class="mock-dots">● ● ●</div>
+              <div class="mock-line short"></div>
+              <div class="mock-line"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow">PROJECT 06 · ACCOUNTING WORKFLOW</div>
+            <h3>應收帳款資料彙整</h3>
+            <p>
+              整理跨月份應收帳款資料，搭配金融機構與分支機構代號資料，
+              練習資料合併、欄位對應及名稱查找。
+            </p>
+            <div class="project-meta">
+              <span class="project-tech">EXCEL / LOOKUP / DATA MERGE</span>
+              <span class="tag">帳務資料整理</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="data">
+          <div class="project-cover">
+            <div class="mock-window">
+              <div class="mock-dots">● ● ●</div>
+              <div class="mock-line short"></div>
+              <div class="mock-line"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow">PROJECT 07 · RECONCILIATION</div>
+            <h3>支票紀錄與交易核對</h3>
+            <p>
+              練習將銀行交易明細與支票紀錄對照，
+              透過 Excel 公式處理文字格式、擷取代碼及欄位回填，
+              減少重複手動整理。
+            </p>
+            <div class="project-meta">
+              <span class="project-tech">EXCEL / TEXT FUNCTIONS / LOOKUP</span>
+              <span class="tag">資料核對</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="portfolio-note">
+        作品說明以流程與方法為主；涉及工作資料的案例均採概念化描述，
+        不公開公司、客戶、銀行或供應商機密資訊。
+      </p>
+    </div>
+  </section>
+
+  <!-- 工作經驗 -->
+  <section class="about" id="experience">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">03 / EXPERIENCE</div>
+        <h2>工作經驗</h2>
+        <p class="section-intro">從帳務處理到資料整理，累積實務工作經驗。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <h3>會計與帳務處理</h3>
+          <p>日常數字核對、帳務資料整理、應收帳款與交易紀錄處理。</p>
+          <span class="tag">Accounting</span>
+        </article>
+
+        <article class="info-card">
+          <h3>產品資料管理</h3>
+          <p>整理商品規格、建立分類架構、統一品名與編碼規則。</p>
+          <span class="tag">Data Management</span>
+        </article>
+
+        <article class="info-card">
+          <h3>Excel 資料應用</h3>
+          <p>運用公式、查找、文字處理與資料整合，改善日常整理流程。</p>
+          <span class="tag">Excel</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 專業技能 -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">04 / SKILLS</div>
+        <h2>專業技能</h2>
+        <p class="section-intro">依照實際應用與目前學習階段整理。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <h3>資料整理與辦公工具</h3>
+          <p>Excel、資料清理、規格標準化、產品編碼規劃。</p>
+          <span class="tag">Office & Data</span>
+        </article>
+
+        <article class="info-card">
+          <h3>程式與網頁</h3>
+          <p>HTML、CSS、JavaScript、Python、Pandas。</p>
+          <span class="tag">Programming</span>
+        </article>
+
+        <article class="info-card">
+          <h3>資料串接</h3>
+          <p>API、JSON、REST API 基礎、Open Data。</p>
+          <span class="tag">Data Integration</span>
+        </article>
+
+        <article class="info-card">
+          <h3>AI 與數位應用</h3>
+          <p>AI 協作、提示詞設計、數位工作流程探索。</p>
+          <span class="tag">AI & Digital</span>
+        </article>
+
+        <article class="info-card">
+          <h3>商業資料應用</h3>
+          <p>價格比較、毛利率觀察、產品資料管理。</p>
+          <span class="tag">Business</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 學習歷程 -->
+  <section class="about" id="learning">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">05 / LEARNING JOURNEY</div>
+        <h2>持續學習</h2>
+        <p class="section-intro">保持好奇，透過不同領域的學習，逐步拓展自己的能力與視野。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <h3>Technology & Data</h3>
+          <p>學習 Python、Pandas、API 與 JSON，探索資料處理及自動化應用。</p>
+        </article>
+
+        <article class="info-card">
+          <h3>AI & Digital Skills</h3>
+          <p>探索 AI 工具、數位應用與人機協作，思考如何改善工作流程。</p>
+        </article>
+
+        <article class="info-card">
+          <h3>Language Learning</h3>
+          <p>持續學習英文與西班牙文，培養語言能力與跨文化理解。</p>
+        </article>
+
+        <article class="info-card">
+          <h3>Lifestyle & Creativity</h3>
+          <p>透過運動、烘焙、旅行與攝影，保持生活的探索與平衡。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生活風格 -->
+  <section id="life">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">06 / LIFE & INTERESTS</div>
+        <h2>生活風格與興趣</h2>
+        <p class="section-intro">除了工作與學習，也為生活保留探索、休息與創作的空間。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <h3>旅行與攝影</h3>
+          <p>喜歡觀察城市街景、夜間光影、季節風景，透過照片留下旅行片段。</p>
+          <span class="tag">Travel · Photography</span>
+        </article>
+
+        <article class="info-card">
+          <h3>運動與體態</h3>
+          <p>透過重訓、皮拉提斯與有氧運動，建立規律活動與照顧自己的習慣。</p>
+          <span class="tag">Strength · Pilates</span>
+        </article>
+
+        <article class="info-card">
+          <h3>烘焙與手作</h3>
+          <p>持續練習烘焙技巧，享受依照步驟完成作品的過程。</p>
+          <span class="tag">Baking · Creativity</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 聯絡方式 -->
+  <section class="about" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="eyebrow">07 / CONTACT</div>
+        <h2>Let's Connect.</h2>
+        <p>持續學習，持續實踐。歡迎交流想法與合作機會。</p>
+        <p>GitHub 個人頁面與 Email 聯絡方式待補。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 HS. PERSONAL PORTFOLIO · LEARN, CREATE & EXPLORE.
+</footer>
+
+<script>
+  // 手機版導覽選單
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+  });
+
+  // 作品分類篩選
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const projectCards = document.querySelectorAll(".project-card");
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+
+      filterButtons.forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+
+      projectCards.forEach(card => {
+        const shouldShow =
+          filter === "all" || card.dataset.category === filter;
+
+        card.hidden = !shouldShow;
+      });
+    });
+  });
+
+  // 偵測目前瀏覽的區塊，標示導覽位置
+  const sections = document.querySelectorAll("main section[id]");
+  const navItems = document.querySelectorAll(".nav-links a");
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navItems.forEach(link => {
+            link.classList.toggle(
+              "active",
+              link.getAttribute("href") === "#" + entry.target.id
+            );
+          });
+        }
+      });
+    }, {
+      rootMargin: "-25% 0px -65% 0px"
+    });
+
+    sections.forEach(section => observer.observe(section));
+  }
+</script>
+
+</body>
+</html>
